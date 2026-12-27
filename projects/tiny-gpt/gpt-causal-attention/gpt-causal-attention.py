@@ -1,20 +1,20 @@
 import math
 import torch
-
+import numpy
 
 def causal_attention(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor) -> tuple:
     """
-    Returns (output, weights) where each position attends only to itself and earlier positions."""
-    T = q.shape[-2]
-    scores = (q @ k.transpose(-2, -1)) / (math.sqrt(k.shape[-1]))
-    mask = torch.tril(torch.ones((T,T),dtype=bool))
-    masked_scores = scores.masked_fill(mask == 0, float('-inf'))
-
-    softmax= torch.softmax(masked_scores,axis=-1) 
-    softmax_scores = softmax @ v
-
-    return (softmax_scores,softmax)
-    # Assumptions
-    # d rep d of the model and embeddings
-    # Because the Q,K,V matrix are multiplied by embeddings , thus T rep number of embeddings
-    # Since the point is to make later tokens not influenece earlier ones 
+    Returns (output, weights) where each position attends only to itself and earlier positions.
+    """    
+    # compute attention
+    qk = q@k.transpose(-2,-1)
+    # Generate token positions
+    positions = torch.arange(k.shape[-2], device=q.device)
+    # True wherever col > row (future tokens)
+    row , col = torch.meshgrid(positions,positions, indexing="ij")# Why R ? Number of tokens
+    mask = col > row
+    qk = qk.masked_fill(mask,float('-inf'))
+    weights = torch.softmax((qk/math.sqrt(k.shape[-1])),dim=-1)
+    output = weights @ v
+    
+    return output,weights
