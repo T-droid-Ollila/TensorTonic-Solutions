@@ -1,6 +1,5 @@
 import torch
 
-
 def next_token_loss(logits: torch.Tensor, targets: torch.Tensor) -> float:
     """
     Returns the mean cross-entropy over every position whose target is not -1.
@@ -17,4 +16,15 @@ def next_token_loss(logits: torch.Tensor, targets: torch.Tensor) -> float:
     A,D = logits.shape
     # Apply cross entropy
     loss = torch.nn.functional.cross_entropy(logits,targets)
-    return loss
+    # Or
+    # counts = logits.exp()
+    # sum = counts / counts.sum(dim=1,keepdims=True)
+    # -sum[torch.arange(A),targets].log().mean
+    # Improved 
+    log_probs = logits - torch.logsumexp(
+    logits, dim=1, keepdim=True)
+
+    return -log_probs[
+    torch.arange(A, device=logits.device),
+    targets
+].mean()
