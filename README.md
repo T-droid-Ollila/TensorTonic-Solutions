@@ -21,6 +21,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 
 | Problem | Description |
 |---|---|
+| [Implement Adam Optimizer Step](https://www.tensortonic.com/problems/adam-optimizer?utm_source=github&utm_medium=community&utm_campaign=solutions) | Implement one vectorized Adam optimizer step in NumPy with first and second moments, bias correction, and elementwise parameter updates. |
 | [Bag-of-Words Vector](https://www.tensortonic.com/problems/bag-of-words?utm_source=github&utm_medium=community&utm_campaign=solutions) | Build a NumPy bag-of-words count vector from an ordered vocabulary while ignoring out-of-vocabulary tokens. |
 | [RMSNorm Forward Pass](https://www.tensortonic.com/problems/cs336-l03-rmsnorm-forward?utm_source=github&utm_medium=community&utm_campaign=solutions) | Normalize each final-dimension vector by its root mean square and apply the learned scale without mean subtraction. |
 | [Build an Assistant-Only SFT Loss Mask](https://www.tensortonic.com/problems/cs336-l15-assistant-only-sft-mask?utm_source=github&utm_medium=community&utm_campaign=solutions) | Build a shifted supervised-fine-tuning loss mask that trains only on assistant tokens and ignores padding and controls. |
